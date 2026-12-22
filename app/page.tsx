@@ -55,7 +55,7 @@ export default function Home() {
         <img src={card} alt="Your roast card" style={{ width: "100%", border: "1px solid #333" }} />
         <p><a href={card} download="roast.png" style={{ color: "#B6FF3B" }}>Download card</a></p>
       </>)}
-      <p style={{ color: "#999", fontSize: 13 }}>PnL is an estimate from up to 500 recent swaps. Entertainment only.</p>
+      <p style={{ color: "#999", fontSize: 13 }}>PnL is an estimate from up to 10,000 recent swaps. Entertainment only.</p>
     </main>
   );
 }

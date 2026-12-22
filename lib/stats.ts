@@ -4,8 +4,9 @@ const STABLES = ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJ
 export async function getStats(wallet: string) {
   const txs: any[] = [];
   let before = "";
-  for (let page = 0; page < 5; page++) {
+  for (let page = 0; page < 100; page++) {
     const url = `https://api-mainnet.helius-rpc.com/v0/addresses/${wallet}/transactions?api-key=${process.env.HELIUS_API_KEY}&type=SWAP&limit=100${before && `&before-signature=${before}`}`;
+    await new Promise((r) => setTimeout(r, 600));
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Helius error ${res.status}`);
     const batch = await res.json();
@@ -29,7 +30,7 @@ export async function getStats(wallet: string) {
     if (mints.length !== 1) continue; // token-to-token swaps are skipped
     const qty = delta[mints[0]];
     if ((qty > 0 && sol >= 0) || (qty < 0 && sol <= 0)) continue; // not a SOL trade
-    const p = tokens.get(mints[0]) ?? { bought: 0, sold: 0, cost: 0, got: 0, first: tx.timestamp };
+    const p: Pos = tokens.get(mints[0]) ?? { bought: 0, sold: 0, cost: 0, got: 0, first: tx.timestamp };
     if (qty > 0) { p.bought += qty; p.cost -= sol; }
     else { p.sold -= qty; p.got += sol; p.hold ??= (tx.timestamp - p.first) / 60; }
     tokens.set(mints[0], p);
