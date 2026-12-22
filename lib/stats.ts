@@ -8,6 +8,7 @@ export async function getStats(wallet: string) {
     const url = `https://api-mainnet.helius-rpc.com/v0/addresses/${wallet}/transactions?api-key=${process.env.HELIUS_API_KEY}&type=SWAP&limit=100${before && `&before-signature=${before}`}`;
     await new Promise((r) => setTimeout(r, 600));
     const res = await fetch(url);
+    if (res.status === 404) { const next = (await res.text()).match(/set to .?([1-9A-Za-z]+)/)?.[1]; if (!next) break; before = next; continue; }
     if (!res.ok) throw new Error(`Helius error ${res.status}`);
     const batch = await res.json();
     if (!batch.length) break;
