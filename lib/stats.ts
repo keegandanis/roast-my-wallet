@@ -4,7 +4,7 @@ const STABLES = ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "Es9vMFrzaCERmJ
 export async function getStats(wallet: string) {
   const txs: any[] = [];
   let before = "";
-  for (let page = 0; page < 100; page++) {
+  for (let page = 0; page < 10; page++) {
     const url = `https://api-mainnet.helius-rpc.com/v0/addresses/${wallet}/transactions?api-key=${process.env.HELIUS_API_KEY}&type=SWAP&limit=100${before && `&before-signature=${before}`}`;
     await new Promise((r) => setTimeout(r, 600));
     const res = await fetch(url);

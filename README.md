@@ -8,7 +8,7 @@ Paste a Solana address, get roasted, download the card.
 3. `npm run dev`, then open http://localhost:3000
 
 ## How PnL is estimated
-Average cost, SOL trades only, from up to 10,000 recent swaps. Fees and rent are partly included. Token-to-token and stablecoin trades, and tokens bought before the fetched history, are left out.
+Average cost, SOL trades only, from up to 1,000 recent swaps. Fees and rent are partly included. Token-to-token and stablecoin trades, and tokens bought before the fetched history, are left out.
 
 ## Put it on GitHub
 Create an empty repo, then:
