@@ -5,11 +5,11 @@ export async function getStats(wallet: string) {
   const txs: any[] = [];
   let before = "";
   for (let page = 0; page < 10; page++) {
-    const url = `https://api-mainnet.helius-rpc.com/v0/addresses/${wallet}/transactions?api-key=${process.env.HELIUS_API_KEY}&type=SWAP&limit=100${before && `&before-signature=${before}`}`;
+    const url = `https://api-mainnet.helius-rpc.com/v0/addresses/${wallet}/transactions?api-key=${process.env.HELIUS_API_KEY}&limit=100${before && `&before-signature=${before}`}`;
     await new Promise((r) => setTimeout(r, 600));
     const res = await fetch(url);
     if (res.status === 404) { const next = (await res.text()).match(/set to .?([1-9A-Za-z]+)/)?.[1]; if (!next) break; before = next; continue; }
-    if (!res.ok) throw new Error(`Helius error ${res.status}`);
+    if (!res.ok) throw new Error(`Helius error ${res.status} ${(await res.text()).slice(0, 200)}`);
     const batch = await res.json();
     if (!batch.length) break;
     txs.push(...batch);
@@ -19,7 +19,7 @@ export async function getStats(wallet: string) {
   type Pos = { bought: number; sold: number; cost: number; got: number; first: number; hold?: number };
   const tokens = new Map<string, Pos>();
   for (const tx of txs.reverse()) {
-    if (tx.transactionError) continue;
+    if (tx.transactionError || tx.type !== "SWAP") continue;
     const delta: Record<string, number> = {};
     for (const t of tx.tokenTransfers ?? []) {
       const sign = (t.toUserAccount === wallet ? 1 : 0) - (t.fromUserAccount === wallet ? 1 : 0);
