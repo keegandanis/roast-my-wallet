@@ -1,10 +1,12 @@
 # Roast My Wallet
 
+Live: https://roast-my-wallet-blush.vercel.app
+
 Paste a Solana address, get roasted, download the card.
 
 ## Run it
 1. `npm install`
-2. `cp .env.example .env.local` and add your Helius and Anthropic keys
+2. `create .env.local` and add your Helius key
 3. `npm run dev`, then open http://localhost:3000
 
 ## How PnL is estimated
